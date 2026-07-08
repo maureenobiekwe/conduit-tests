@@ -35,3 +35,12 @@ Open the detailed HTML report with `npm run report`.
 
 ## Notes and Assumptions
 For the full details on framework design choices (including authentication schemes, status code flexibility, and UI selector handling), please refer to the **Design Decisions** section in the main project [README.md](../README.md).
+
+## Continuous Integration & Performance
+
+*   **Continuous Integration (CI):** The test suite runs automatically on every push via GitHub Actions (`.github/workflows/tests.yml`). Live logs and downloadable HTML test reports are available under your repository's **Actions** tab.
+ **Performance:** a supplementary k6 load test (`performance/load-test.js`) checks response
+  times and error rates under light concurrent load. Run with `k6 run performance/load-test.js`.
+  Latest run passed both thresholds (p95 response time 617ms, 0% error rate) — full results in
+  `performance/README.md`. This is separate from, and does not replace, the functional
+  Playwright suite above.
