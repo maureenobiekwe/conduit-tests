@@ -1,0 +1,21 @@
+{
+  "name": "conduit-tests",
+  "version": "1.0.0",
+  "description": "API + UI test automation for the Conduit (RealWorld) demo app using Playwright and BDD/Gherkin (playwright-bdd).",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "bddgen": "bddgen",
+    "test": "bddgen && playwright test",
+    "test:api": "bddgen && playwright test --grep @api",
+    "test:ui": "bddgen && playwright test --grep @ui",
+    "test:smoke": "bddgen && playwright test --grep @smoke",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.1.1",
+    "playwright-bdd": "^9.2.0",
+    "typescript": "^5.6.0"
+  }
+}
