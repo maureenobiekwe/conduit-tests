@@ -101,11 +101,12 @@ conduit-tests/
 │   └── types.ts                   # API response interfaces
 ├── performance/
 │   ├── load-test.js               # k6 load test (runs against the demo)
-│   ├── RADME.md                  # performance testing guide
+│   ├── README.md          # performance testing guide
 ├── playwright.config.ts           # Playwright + playwright-bdd configuration
 ├── package.json
 ├── tsconfig.json
 ├── README.md
+├── .env
 ├── TEST_REPORT.md                 # coverage, results, execution notes, known limitations
 ├── TRACEABILITY_MATRIX.md         # requirement → scenario → status → bug mapping
 └── BUG_REPORTS.md                 # documented API defects with severity & mitigations

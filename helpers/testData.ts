@@ -16,7 +16,7 @@ export function uniqueUser(prefix = 'qa'): NewUser {
   return {
     username: `${prefix}_${s}`,
     email: `${prefix}_${s}@example.test`,
-    password: 'Maureen123!',
+   password: process.env.TEST_USER_PASSWORD || 'FallbackSecurePass123!',
   };
 }
 

@@ -59,7 +59,6 @@ Feature: Authentication
     Then the API responds with a success status
     And the returned account reflects the new bio
 
-  # -- new: registration validation --
   @api
   Scenario: Registering with an already-used email is NOT rejected (FINDING)
     # FINDING: the reference spec expects a validation error for a duplicate email,

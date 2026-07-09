@@ -1,6 +1,6 @@
 name: Conduit Tests
-
-# Runs automatically on every push and every pull request.
+env:
+    TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
 on:
   push:
   pull_request:
