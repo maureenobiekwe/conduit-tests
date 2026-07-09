@@ -18,6 +18,7 @@ export interface World {
   user?: TestUser;
   otherUser?: TestUser;
   article?: { title: string; description: string; body: string; tagList: string[]; slug?: string };
+  commentId?: string | number;
   lastResponse?: APIResponse;
   lastStatus?: number;
   lastBody?: any;

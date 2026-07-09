@@ -3,6 +3,7 @@ import { NewUser } from './testData';
 
 export const API_BASE = 'https://api.realworld.show/api';
 
+
 function authHeader(token?: string): Record<string, string> {
   return token ? { Authorization: `Token ${token}` } : {};
 }
@@ -60,6 +61,75 @@ export class ApiClient {
 
   unfollow(username: string, token?: string): Promise<APIResponse> {
     return this.request.delete(`${API_BASE}/profiles/${username}/follow`, {
+      headers: authHeader(token),
+    });
+  }
+
+
+  getCurrentUser(token?: string): Promise<APIResponse> {
+    return this.request.get(`${API_BASE}/user`, { headers: authHeader(token) });
+  }
+
+  updateUser(token: string | undefined, fields: Partial<{ bio: string; email: string; username: string }>): Promise<APIResponse> {
+    return this.request.put(`${API_BASE}/user`, {
+      data: { user: fields },
+      headers: authHeader(token),
+    });
+  }
+
+  getArticle(slug: string): Promise<APIResponse> {
+    return this.request.get(`${API_BASE}/articles/${slug}`);
+  }
+
+  updateArticle(
+    slug: string,
+    token: string | undefined,
+    fields: Partial<{ title: string; description: string; body: string }>,
+  ): Promise<APIResponse> {
+    return this.request.put(`${API_BASE}/articles/${slug}`, {
+      data: { article: fields },
+      headers: authHeader(token),
+    });
+  }
+
+  deleteArticle(slug: string, token?: string): Promise<APIResponse> {
+    return this.request.delete(`${API_BASE}/articles/${slug}`, {
+      headers: authHeader(token),
+    });
+  }
+
+
+  favoriteArticle(slug: string, token?: string): Promise<APIResponse> {
+    return this.request.post(`${API_BASE}/articles/${slug}/favorite`, {
+      headers: authHeader(token),
+    });
+  }
+
+  unfavoriteArticle(slug: string, token?: string): Promise<APIResponse> {
+    return this.request.delete(`${API_BASE}/articles/${slug}/favorite`, {
+      headers: authHeader(token),
+    });
+  }
+
+
+  getTags(): Promise<APIResponse> {
+    return this.request.get(`${API_BASE}/tags`);
+  }
+
+
+  addComment(slug: string, token: string | undefined, body: string): Promise<APIResponse> {
+    return this.request.post(`${API_BASE}/articles/${slug}/comments`, {
+      data: { comment: { body } },
+      headers: authHeader(token),
+    });
+  }
+
+  getComments(slug: string): Promise<APIResponse> {
+    return this.request.get(`${API_BASE}/articles/${slug}/comments`);
+  }
+
+  deleteComment(slug: string, commentId: string | number, token?: string): Promise<APIResponse> {
+    return this.request.delete(`${API_BASE}/articles/${slug}/comments/${commentId}`, {
       headers: authHeader(token),
     });
   }

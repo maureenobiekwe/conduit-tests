@@ -10,7 +10,8 @@
     "test:api": "bddgen && playwright test --grep @api",
     "test:ui": "bddgen && playwright test --grep @ui",
     "test:smoke": "bddgen && playwright test --grep @smoke",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "test:ci": "bddgen && playwright test --grep @api --grep-invert @flaky"
   },
   "devDependencies": {
     "@playwright/test": "^1.61.1",

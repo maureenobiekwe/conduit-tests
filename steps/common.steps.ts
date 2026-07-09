@@ -31,6 +31,17 @@ Then('the API responds with an unauthorized status', async ({ world }) => {
   expect(world.lastStatus, 'expected 401 Unauthorized').toBe(401);
 });
 
+Then('the API responds with a not found status', async ({ world }) => {
+  expect(world.lastStatus, `expected 404 but got ${world.lastStatus}`).toBe(404);
+});
+
+Then('the API rejects the request with an error status', async ({ world }) => {
+  expect(
+    world.lastStatus,
+    `expected a client error status but got ${world.lastStatus}`,
+  ).toBeGreaterThanOrEqual(400);
+});
+
 Then('the response contains an error message', async ({ world }) => {
   expect(world.lastStatus, 'expected an error status').toBeGreaterThanOrEqual(400);
   expect(world.lastBody, 'expected a response body describing the error').toBeTruthy();

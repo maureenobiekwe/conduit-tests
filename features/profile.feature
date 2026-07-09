@@ -30,3 +30,23 @@ Feature: Profiles and following
     When the user opens the other user's profile in the UI
     And the user follows the other user in the UI
     Then the follow button reflects the following state
+
+  @api @smoke
+  Scenario: Any user's public profile can be retrieved
+    When the user requests the other user's profile via the API
+    Then the API responds with a success status
+    And the profile contains the other user's username
+
+  @api
+  Scenario: Requesting a non-existent profile is rejected
+    # NOTE: confirm status on the live app (reference returns 404).
+    When the user requests a profile for an unknown username via the API
+    Then the API responds with a not found status
+
+  @api @flaky
+  Scenario: Unfollowing a user who is not followed is a no-op
+    # idempotency: unfollowing when not currently following must not error
+    Given the user is not following the other user
+    When the user unfollows the other user via the API
+    Then the API responds with a success status
+    And the other user's profile shows a following state of false

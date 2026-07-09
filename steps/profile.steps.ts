@@ -68,7 +68,7 @@ When('an unauthenticated request tries to follow the other user via the API', as
   world.lastStatus = res.status();
   world.lastBody = await res.json().catch(() => ({}));
 });
--
+
 
 When("the user opens the other user's profile in the UI", async ({ api, loginPage, header, profilePage, world }) => {
   const res = await api.listArticles({ limit: 10 });
@@ -90,4 +90,43 @@ When('the user follows the other user in the UI', async ({ profilePage }) => {
 
 Then('the follow button reflects the following state', async ({ profilePage }) => {
   await expect(profilePage.unfollowControl()).toBeVisible();
+});
+
+
+When("the user requests the other user's profile via the API", async ({ api, world }) => {
+  const res = await api.getProfile(world.otherUser!.username, world.user!.token);
+  world.lastStatus = res.status();
+  world.lastBody = await res.json().catch(() => ({}));
+});
+
+Then("the profile response includes the other user's username", async ({ world }) => {
+  expect(world.lastBody?.profile?.username).toBe(world.otherUser!.username);
+});
+
+When("an unauthenticated request views the other user's profile via the API", async ({ api, world }) => {
+  const res = await api.getProfile(world.otherUser!.username, undefined);
+  world.lastStatus = res.status();
+  world.lastBody = await res.json().catch(() => ({}));
+});
+
+Then('the following state defaults to false', async ({ world }) => {
+  expect(world.lastBody?.profile?.following).toBe(false);
+});
+
+
+Then("the profile contains the other user's username", async ({ world }) => {
+  expect(world.lastBody?.profile?.username).toBe(world.otherUser!.username);
+});
+
+When('the user requests a profile for an unknown username via the API', async ({ api, world }) => {
+  const res = await api.getProfile(`no-such-user-${Date.now()}`, world.user!.token);
+  world.lastStatus = res.status();
+  world.lastBody = await res.json().catch(() => ({}));
+});
+
+Given('the user is not following the other user', async ({ api, world }) => {
+  await api.unfollow(world.otherUser!.username, world.user!.token);
+  const res = await api.getProfile(world.otherUser!.username, world.user!.token);
+  const body = await res.json().catch(() => ({}));
+  expect(body?.profile?.following ?? false, 'expected to start in a not-following state').toBe(false);
 });
