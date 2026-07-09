@@ -51,6 +51,14 @@ Automated BDD tests for the Conduit blogging platform using Playwright and playw
 npm install
 npx playwright install --with-deps chromium
 ```
+you may experience this error `sh: 1: playwright: Permission denied` when you run: `npx playwright install --with-deps chromium` on Unix distros (Linux distros or Mac)
+
+this error occurs because **the local Playwright CLI binary inside your `node_modules` folder lacks executable permissions**, or your current shell user does not have permission to execute system-level installations ( `--with-deps` )
+
+Execute this command to make the node modules executable: `chmod -R +x node_modules/.bin/`
+
+Then run the command again:
+`npx playwright install --with-deps chromium`
 
 [Back to top](#table-of-contents)
 
@@ -285,4 +293,14 @@ This test checks server response times and error rates under a light concurrent 
 Deterministic API defects are documented in [`BUG_REPORTS.md`](./BUG_REPORTS.md).
  
 A full [`TRACEABILITY_MATRIX.md`](./TRACEABILITY_MATRIX.md) maps every requirement to its test scenario, layer, status, and any linked defect (100% requirement coverage)
+
+## Test Execution Videos
+
+The following recordings capture the result for each execution. Click any link below to open and watch the video on Google Drive.
+
+* 🎥 **[APITestResult](https://drive.google.com/file/d/1oPDuDPpZNlzfu3HnXzzagW_H7DFjKN7o/view?usp=sharing)** 
+
+* 🎥 **[UITestResult](https://drive.google.com/file/d/14MMd6vCsBec7jviAOLxkh1cDbQAITftj/view?usp=sharing)** 
+
+* 🎥 **[SmokeTestResult](https://drive.google.com/file/d/1bBJmnUkv0ohlyt8dltqXR0hgiHcxhEsD/view?usp=sharing)** 
 

@@ -99,8 +99,8 @@ when the server is genuinely stuck. This keeps a full run in the low single-digi
 **Consequence — expect occasional flaky results.** When the demo is under heavy load, a small
 number of API calls (typically article-by-slug reads, tag/author filtering, or a transient
 `401` right after registration) may fail on the first attempt and pass on retry, or occasionally
-fail outright. These are **environment/timing artifacts of a shared demo, not defects in the
-test suite or the application logic** — the same test passes consistently when the server is
+fail outright due to timeouts. These are **environment/timing artifacts of a shared demo, not defects in the
+test suite or the application logic** the same test passes consistently when the server is
 responsive. Re-running the suite (or running a smaller slice with `npm run test:smoke` or
 `--grep`) resolves them.
 
